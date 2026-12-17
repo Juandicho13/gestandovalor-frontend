@@ -60,15 +60,11 @@
                 class="bg-gold hover:bg-yellow-500 text-navy text-xs font-bold py-2.5 px-6 rounded-full transition-transform hover:scale-105 inline-block">Contacto</a>
         </div>
 
-        <button @click="mobileMenuOpen = !mobileMenuOpen"
-            class="md:hidden flex flex-col justify-center items-center gap-1.5 w-12 h-12 z-[60] focus:outline-none bg-white/5 rounded-full border border-white/10">
-            <span class="w-6 h-[2px] bg-gold transition-all duration-300 origin-center"
-                :class="mobileMenuOpen ? 'rotate-45 translate-y-[8px]' : ''"></span>
-            <span class="w-6 h-[2px] bg-gold transition-all duration-300"
-                :class="mobileMenuOpen ? 'opacity-0' : ''"></span>
-            <span class="w-6 h-[2px] bg-gold transition-all duration-300 origin-center"
-                :class="mobileMenuOpen ? '-rotate-45 -translate-y-[8px]' : ''"></span>
-        </button>
+        <!-- En celular el menu esta en la barra de abajo; aqui solo queda el acceso del personal -->
+        <a href="login.html" aria-label="Iniciar sesión, solo personal autorizado"
+            class="md:hidden flex justify-center items-center w-12 h-12 z-[60] focus:outline-none bg-white/5 rounded-full border border-white/10 text-gold">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+        </a>
     </nav>
 
     <div x-show="mobileMenuOpen" style="display: none;" x-transition:enter="transition ease-out duration-300"
@@ -199,7 +195,7 @@
             </div>
 
             <div class="flex justify-center gap-8 mb-16">
-                <a href="https://wa.me/573194095505" target="_blank"
+                <a href="https://wa.me/573232645078" target="_blank"
                     class="w-12 h-12 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-gray-400 hover:text-navy hover:bg-gold hover:border-gold transition-all duration-300 group">
                     <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
                         <path
@@ -626,6 +622,109 @@
             });
         });
     </script>
+    <!-- Celular: barra de abajo, como en una app (solo se ve hasta 767 px). Reemplaza el menu de arriba. -->
+    <style>
+        .gv-barra { display: none; }
+
+        @media (max-width: 767px) {
+            /* Espacio al final para que la barra no tape el pie */
+            body { padding-bottom: calc(64px + env(safe-area-inset-bottom, 0px)); }
+
+            .gv-barra {
+                position: fixed;
+                left: 50%;
+                bottom: calc(4px + env(safe-area-inset-bottom, 0px));
+                z-index: 9000;
+                display: grid;
+                grid-template-columns: 1fr 1fr 1.3fr 1fr;
+                align-items: end;
+                width: min(340px, calc(100% - 28px));
+                padding: 4px 5px;
+                transform: translateX(-50%);
+                border: 1px solid rgba(255, 255, 255, 0.22);
+                border-radius: 26px;
+                background-color: rgba(11, 19, 43, 0.55);
+                box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+                -webkit-backdrop-filter: blur(22px) saturate(1.4);
+                backdrop-filter: blur(22px) saturate(1.4);
+            }
+
+            .gv-barra__item {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                gap: 3px;
+                min-width: 0;
+                min-height: 44px;
+                padding: 5px 2px;
+                border-radius: 18px;
+                color: #ffffff;
+                text-shadow: 0 1px 3px rgba(11, 19, 43, 0.55);
+                font-size: 10.5px;
+                font-weight: 600;
+                line-height: 1;
+                white-space: nowrap;
+                text-decoration: none;
+                -webkit-tap-highlight-color: transparent;
+                transition: transform 0.3s cubic-bezier(0.32, 0.72, 0, 1);
+            }
+
+            .gv-barra__item svg {
+                width: 21px;
+                height: 21px;
+                fill: none;
+                stroke: currentColor;
+                stroke-width: 1.8;
+                stroke-linecap: round;
+                stroke-linejoin: round;
+            }
+
+            .gv-barra__item.actual {
+                color: #D4AF37;
+                background-color: rgba(255, 255, 255, 0.14);
+            }
+
+            .gv-barra__item:active { transform: scale(0.94); }
+
+            .gv-barra__item--wa { color: #4ade80; }
+
+            .gv-barra__item--wa svg { fill: currentColor; stroke: none; }
+
+            /* Alojamientos: el boton destacado, mas alto y en dorado */
+            .gv-barra__item--principal,
+            .gv-barra__item--principal.actual {
+                margin: -14px 3px 0;
+                padding: 8px 2px 7px;
+                border-radius: 20px;
+                background: linear-gradient(160deg, #E8C860, #D4AF37);
+                box-shadow: 0 10px 22px rgba(212, 175, 55, 0.35);
+                color: #0B132B;
+                font-weight: 800;
+                text-shadow: none;
+            }
+        }
+    </style>
+
+    <nav class="gv-barra" aria-label="Accesos rápidos">
+        <a class="gv-barra__item" href="index.html">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10.5 12 4l8 6.5V19a1 1 0 0 1-1 1h-4.5v-5.5h-5V20H5a1 1 0 0 1-1-1Z"/></svg>
+            <span>Inicio</span>
+        </a>
+        <a class="gv-barra__item actual" href="blog.html" aria-current="page">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h9l3 3v13H6ZM9 10h6M9 13.5h6M9 17h4"/></svg>
+            <span>Blog</span>
+        </a>
+        <a class="gv-barra__item gv-barra__item--principal" href="alojamientos.html">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18v-6.5A2.5 2.5 0 0 1 5.5 9h13a2.5 2.5 0 0 1 2.5 2.5V18M3 15h18M6 9V6.5A1.5 1.5 0 0 1 7.5 5h9A1.500 1.500 0 0 1 18 6.5V9M3 18v2M21 18v2"/></svg>
+            <span>Alojamientos</span>
+        </a>
+        <a class="gv-barra__item gv-barra__item--wa" href="https://wa.me/573232645078?text=Hola%2C%20vengo%20del%20blog%20de%20GestandoValor%20y%20quiero%20m%C3%A1s%20informaci%C3%B3n." target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.888-.788-1.489-1.761-1.663-2.06-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 0 0-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
+            <span>WhatsApp</span>
+        </a>
+    </nav>
+
 </body>
 
 </html>
