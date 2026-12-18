@@ -21,7 +21,7 @@
             theme: {
                 extend: {
                     colors: {
-                        navy: '#0B132B',
+                        navy: '#121E42',
                         gold: '#D4AF37',
                     }
                 }
@@ -58,8 +58,8 @@
         .flatpickr-day.selected,
         .flatpickr-day.startRange,
         .flatpickr-day.endRange {
-            background: #0B132B !important;
-            border-color: #0B132B !important;
+            background: #121E42 !important;
+            border-color: #121E42 !important;
             font-weight: bold;
         }
 
@@ -67,7 +67,7 @@
             box-shadow: -5px 0 0 #f3f4f6, 5px 0 0 #f3f4f6 !important;
             background: #f3f4f6 !important;
             border-color: #f3f4f6 !important;
-            color: #0B132B !important;
+            color: #121E42 !important;
         }
 
         .flatpickr-day.today {
@@ -75,8 +75,8 @@
         }
 
         .flatpickr-months .flatpickr-month {
-            color: #0B132B !important;
-            fill: #0B132B !important;
+            color: #121E42 !important;
+            fill: #121E42 !important;
         }
 
         .flatpickr-current-month .flatpickr-monthDropdown-months {
@@ -122,7 +122,12 @@
 
     <nav id="navbar"
         class="fixed top-0 left-1/2 transform -translate-x-1/2 z-50 flex items-center justify-between transition-all duration-700 ease-[cubic-bezier(0.25,1,0.5,1)] backdrop-blur-lg overflow-hidden border-white/10 w-full max-w-full h-24 rounded-none px-6 md:px-10 border-b bg-navy">
-        <a href="index.html" class="flex items-center transition-all duration-700 flex-shrink-0 z-[60]">
+        <!-- Celular: solo el logo GV, sin barra; al tocarlo entra el personal -->
+        <a href="login.html" aria-label="Iniciar sesión, solo personal autorizado"
+            class="gv-logo-solo md:hidden block transition-transform duration-300">
+            <img src="GV-solo.png" alt="GestandoValor" width="201" height="225">
+        </a>
+        <a href="index.html" class="hidden md:flex items-center transition-all duration-700 flex-shrink-0 z-[60]">
             <img id="nav-logo-combined" src="GV.png" alt="Logo"
                 class="h-16 w-auto object-contain transition-all duration-700">
         </a>
@@ -152,11 +157,6 @@
                 class="bg-gold hover:bg-yellow-500 text-navy text-xs font-bold py-2.5 px-6 rounded-full transition-transform hover:scale-105 inline-block">Contacto</a>
         </div>
 
-        <!-- En celular el menu esta en la barra de abajo; aqui solo queda el acceso del personal -->
-        <a href="login.html" aria-label="Iniciar sesión, solo personal autorizado"
-            class="md:hidden flex justify-center items-center w-12 h-12 z-[60] focus:outline-none bg-white/5 rounded-full border border-white/10 text-gold">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
-        </a>
     </nav>
 
     <div x-show="mobileMenuOpen" style="display: none;" x-transition.opacity
@@ -182,7 +182,7 @@
         class="relative min-h-screen flex items-center justify-center pt-24 rounded-b-[80px] overflow-hidden bg-navy">
         <div class="absolute inset-0 z-0">
             <img src="como funciona.avif" class="w-full h-full object-cover">
-            <div class="absolute inset-0 bg-navy/40"></div>
+            <div class="absolute inset-0 bg-navy/20"></div>
         </div>
 
         <div class="relative z-10 w-full max-w-6xl px-6 text-center text-white flex flex-col items-center">
@@ -889,11 +889,40 @@
                 transform: translateX(-50%);
                 border: 1px solid rgba(255, 255, 255, 0.22);
                 border-radius: 26px;
-                background-color: rgba(11, 19, 43, 0.55);
+                background-color: rgba(18, 30, 66, 0.68);
                 box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
                 -webkit-backdrop-filter: blur(22px) saturate(1.4);
                 backdrop-filter: blur(22px) saturate(1.4);
             }
+
+            /* Arriba ya no hay barra: solo el logo GV, que se queda al inicio de la pagina
+               (no acompana al bajar) y es la entrada del personal */
+            #navbar {
+                position: absolute !important;
+                top: 0 !important;
+                left: 0 !important;
+                transform: none !important;
+                width: 100% !important;
+                max-width: 100% !important;
+                height: auto !important;
+                padding: 18px 0 0 !important;
+                justify-content: center !important;
+                overflow: visible !important;
+                border: 0 !important;
+                border-radius: 0 !important;
+                background: transparent !important;
+                box-shadow: none !important;
+                -webkit-backdrop-filter: none !important;
+                backdrop-filter: none !important;
+            }
+
+            .gv-logo-solo img {
+                height: 66px;
+                width: auto;
+                filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.45));
+            }
+
+            .gv-logo-solo:active { transform: scale(0.95); }
 
             .gv-barra__item {
                 display: flex;
@@ -906,7 +935,7 @@
                 padding: 5px 2px;
                 border-radius: 18px;
                 color: #ffffff;
-                text-shadow: 0 1px 3px rgba(11, 19, 43, 0.55);
+                text-shadow: 0 1px 3px rgba(18, 30, 66, 0.55);
                 font-size: 10.5px;
                 font-weight: 600;
                 line-height: 1;
@@ -945,7 +974,7 @@
                 border-radius: 20px;
                 background: linear-gradient(160deg, #E8C860, #D4AF37);
                 box-shadow: 0 10px 22px rgba(212, 175, 55, 0.35);
-                color: #0B132B;
+                color: #121E42;
                 font-weight: 800;
                 text-shadow: none;
             }

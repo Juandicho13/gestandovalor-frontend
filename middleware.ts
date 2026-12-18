@@ -251,11 +251,11 @@ function pagina(p: {
 <meta property="og:image:alt" content="${escapar(p.alt)}">
 <meta name="twitter:card" content="summary_large_image">
 </head>
-<body style="margin:0 auto;max-width:640px;padding:24px 16px;font-family:system-ui,sans-serif;color:#0B132B">
+<body style="margin:0 auto;max-width:640px;padding:24px 16px;font-family:system-ui,sans-serif;color:#121E42">
 <img src="${escapar(p.imagen)}" alt="${escapar(p.alt)}" style="width:100%;height:auto;border-radius:12px">
 <h1>${escapar(p.titulo)}</h1>
 <p>${escapar(p.descripcion)}</p>
-<p><a href="${escapar(p.enlace)}" style="color:#0B132B;font-weight:bold">Ver el alojamiento y reservar</a></p>
+<p><a href="${escapar(p.enlace)}" style="color:#121E42;font-weight:bold">Ver el alojamiento y reservar</a></p>
 </body>
 </html>`;
 }

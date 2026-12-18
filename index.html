@@ -16,7 +16,7 @@
             theme: {
                 extend: {
                     colors: {
-                        navy: '#0B132B',
+                        navy: '#121E42',
                         gold: '#D4AF37',
                         lightGray: '#F9FAFB'
                     }
@@ -32,7 +32,12 @@
     <nav id="navbar"
         class="fixed top-0 left-1/2 transform -translate-x-1/2 z-50 flex items-center justify-between transition-all duration-700 ease-[cubic-bezier(0.25,1,0.5,1)] backdrop-blur-lg overflow-hidden border-white/10 w-full max-w-full h-24 rounded-none px-6 md:px-10 border-b bg-navy">
 
-        <a href="index.html" class="flex items-center transition-all duration-700 flex-shrink-0 z-[60]">
+        <!-- Celular: solo el logo GV, sin barra; al tocarlo entra el personal -->
+        <a href="login.html" aria-label="Iniciar sesión, solo personal autorizado"
+            class="gv-logo-solo md:hidden block transition-transform duration-300">
+            <img src="GV-solo.png" alt="GestandoValor" width="201" height="225">
+        </a>
+        <a href="index.html" class="hidden md:flex items-center transition-all duration-700 flex-shrink-0 z-[60]">
             <img id="nav-logo-combined" src="GV.png" alt="Logo"
                 class="h-16 w-auto object-contain transition-all duration-700">
         </a>
@@ -62,11 +67,6 @@
                 class="bg-gold hover:bg-yellow-500 text-navy text-xs font-bold py-2.5 px-6 rounded-full transition-transform hover:scale-105">Contacto</button>
         </div>
 
-        <!-- En celular el menu esta en la barra de abajo; aqui solo queda el acceso del personal -->
-        <a href="login.html" aria-label="Iniciar sesión, solo personal autorizado"
-            class="md:hidden flex justify-center items-center w-12 h-12 z-[60] focus:outline-none bg-white/5 rounded-full border border-white/10 text-gold">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
-        </a>
     </nav>
 
     <div x-show="mobileMenuOpen" style="display: none;" x-transition:enter="transition ease-out duration-300"
@@ -99,10 +99,10 @@
     <section
         class="relative min-h-[85vh] flex items-center justify-center pt-24 rounded-b-[80px] overflow-hidden bg-navy">
         <div class="absolute inset-0 z-0">
-            <img src="Maximizamos tu rentabilidad..avif" class="w-full h-full object-cover opacity-20">
+            <img src="Maximizamos tu rentabilidad..avif" class="w-full h-full object-cover opacity-50">
         </div>
 
-        <div class="relative z-10 max-w-5xl mx-auto px-6 text-center text-white">
+        <div class="relative z-10 max-w-5xl mx-auto px-6 text-center text-white [text-shadow:0_2px_14px_rgba(10,16,38,0.75)]">
 
             <span class="text-gold font-bold tracking-widest uppercase text-sm mb-4 block">
                 Administramos tu apartamento
@@ -113,7 +113,7 @@
                 <span class="text-gray-300">Tú solo recibes ingresos.</span>
             </h1>
 
-            <p class="text-lg md:text-xl text-gray-300 mb-10 max-w-3xl mx-auto leading-relaxed">
+            <p class="text-lg md:text-xl text-gray-100 mb-10 max-w-3xl mx-auto leading-relaxed">
                 En GestandoValor Apartasuites nos encargamos de toda la operación en plataformas como <span
                     class="text-white font-semibold">Airbnb</span> y <span
                     class="text-white font-semibold">Booking.com</span>, optimizando precios y ocupación para generar
@@ -122,7 +122,7 @@
 
             <div class="flex flex-col md:flex-row gap-4 justify-center items-center">
                 <a href="alojamientos.html"
-                    class="bg-gold hover:bg-yellow-500 text-navy font-bold text-lg py-4 px-8 rounded-full shadow-lg transform hover:-translate-y-1 transition-all">
+                    class="[text-shadow:none] bg-gold hover:bg-yellow-500 text-navy font-bold text-lg py-4 px-8 rounded-full shadow-lg transform hover:-translate-y-1 transition-all">
                     Reservar Alojamiento
                 </a>
 
@@ -1789,11 +1789,40 @@
                 transform: translateX(-50%);
                 border: 1px solid rgba(255, 255, 255, 0.22);
                 border-radius: 26px;
-                background-color: rgba(11, 19, 43, 0.55);
+                background-color: rgba(18, 30, 66, 0.68);
                 box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
                 -webkit-backdrop-filter: blur(22px) saturate(1.4);
                 backdrop-filter: blur(22px) saturate(1.4);
             }
+
+            /* Arriba ya no hay barra: solo el logo GV, que se queda al inicio de la pagina
+               (no acompana al bajar) y es la entrada del personal */
+            #navbar {
+                position: absolute !important;
+                top: 0 !important;
+                left: 0 !important;
+                transform: none !important;
+                width: 100% !important;
+                max-width: 100% !important;
+                height: auto !important;
+                padding: 18px 0 0 !important;
+                justify-content: center !important;
+                overflow: visible !important;
+                border: 0 !important;
+                border-radius: 0 !important;
+                background: transparent !important;
+                box-shadow: none !important;
+                -webkit-backdrop-filter: none !important;
+                backdrop-filter: none !important;
+            }
+
+            .gv-logo-solo img {
+                height: 66px;
+                width: auto;
+                filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.45));
+            }
+
+            .gv-logo-solo:active { transform: scale(0.95); }
 
             .gv-barra__item {
                 display: flex;
@@ -1806,7 +1835,7 @@
                 padding: 5px 2px;
                 border-radius: 18px;
                 color: #ffffff;
-                text-shadow: 0 1px 3px rgba(11, 19, 43, 0.55);
+                text-shadow: 0 1px 3px rgba(18, 30, 66, 0.55);
                 font-size: 10.5px;
                 font-weight: 600;
                 line-height: 1;
@@ -1845,7 +1874,7 @@
                 border-radius: 20px;
                 background: linear-gradient(160deg, #E8C860, #D4AF37);
                 box-shadow: 0 10px 22px rgba(212, 175, 55, 0.35);
-                color: #0B132B;
+                color: #121E42;
                 font-weight: 800;
                 text-shadow: none;
             }
