@@ -225,7 +225,7 @@
                     <div class="text-navy font-extrabold text-[15px]" x-text="location || 'Selecciona destino'"></div>
 
                     <div x-show="openLocation" @click.away="openLocation = false"
-                        class="absolute top-[120%] left-0 w-64 bg-white rounded-2xl shadow-2xl py-2 z-50 border border-gray-100 overflow-hidden text-left"
+                        class="mt-2 -mx-4 md:mx-0 md:mt-0 md:absolute md:top-[120%] md:left-0 md:w-64 bg-white rounded-2xl md:shadow-2xl py-1 md:py-2 z-50 md:border md:border-gray-100 overflow-hidden text-left"
                         style="display: none;">
                         <template x-for="lugar in lugaresDisponibles" :key="lugar">
                             <div @click="location = lugar"
@@ -396,10 +396,15 @@
 
                     const triggerDiv = document.getElementById('datepicker-trigger');
                     if (triggerDiv) {
+                        // Se anota si el calendario ya estaba abierto ANTES del toque. Al tocar el campo,
+                        // el calendario se abre solo en ese mismo instante, asi que mirarlo despues
+                        // hacia que el toque que lo abria tambien lo cerrara.
+                        let estabaAbierto = false;
+                        triggerDiv.addEventListener('pointerdown', () => { estabaAbierto = this.fp.isOpen; }, true);
                         triggerDiv.addEventListener('click', (e) => {
-                            // Un toque dentro del calendario no debe volver a abrirlo (al elegir la salida se cierra solo)
+                            // Un toque dentro del calendario (dias, flechas, mes) no abre ni cierra nada
                             if (e.target.closest('.flatpickr-calendar')) return;
-                            if (enCelular && this.fp.isOpen) { this.fp.close(); return; }
+                            if (enCelular && estabaAbierto) { this.fp.close(); return; }
                             this.fp.open();
                         });
                     }
