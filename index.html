@@ -158,18 +158,21 @@
             class="gv-logo-solo md:hidden block transition-transform duration-300">
             <img src="GV-solo.png" alt="GestandoValor" width="201" height="225">
         </a>
-        <a href="index.html" class="hidden md:flex items-center transition-all duration-700 flex-shrink-0 z-[60]">
+        <a href="index.html" class="hidden md:flex items-center justify-start md:flex-1 md:basis-0 min-w-max transition-all duration-700 z-[60]">
             <img id="nav-logo-combined" src="GV.png" alt="Logo"
                 class="h-16 w-auto object-contain transition-all duration-700">
         </a>
 
         <div
-            class="hidden md:flex items-center gap-6 justify-center flex-1 transition-all duration-700 whitespace-nowrap text-gray-300">
+            class="hidden md:grid grid-cols-2 items-center flex-none transition-all duration-700 whitespace-nowrap text-gray-300">
+            <!-- Dos mitades iguales: la raya queda justo en el centro de la pantalla -->
+            <div class="flex items-center justify-end gap-6 pr-10">
             <a href="index.html" class="text-sm font-medium text-white border-b-2 border-gold pb-1">Inicio</a>
             <a href="blog.html" class="text-sm font-medium hover:text-gold transition-colors">Blog</a>
             <a href="alojamientos.html" class="text-sm font-medium hover:text-gold transition-colors">Alojamientos</a>
+            </div>
             <a href="login.html" title="Acceso solo para personal autorizado"
-                class="group flex items-center gap-2 hover:text-gold transition-colors ml-4 border-l border-white/20 pl-6">
+                class="group flex items-center gap-2 hover:text-gold transition-colors justify-self-start border-l border-white/20 pl-6">
                 <svg class="w-4 h-4 text-gold shrink-0" fill="none" stroke="currentColor" stroke-width="2"
                     viewBox="0 0 24 24" aria-hidden="true">
                     <rect x="5" y="11" width="14" height="10" rx="2" />
@@ -182,7 +185,7 @@
             </a>
         </div>
 
-        <div class="hidden md:flex items-center gap-4 flex-shrink-0">
+        <div class="hidden md:flex items-center justify-end gap-4 md:flex-1 md:basis-0 min-w-max">
             <button
                 @click="servicioSeleccionado = 'Información General'; openContact = true; document.getElementById('contacto').scrollIntoView({behavior: 'smooth'})"
                 class="bg-gold hover:bg-yellow-500 text-navy text-xs font-bold py-2.5 px-6 rounded-full transition-transform hover:scale-105">Contacto</button>
