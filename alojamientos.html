@@ -108,19 +108,43 @@
             /* Calendario desplegado dentro del buscador (solo celular) */
             #datepicker-trigger .flatpickr-calendar {
                 position: static !important;
-                display: none;
+                display: block !important;
                 width: auto !important;
                 max-width: none !important;
-                margin: 12px -14px 4px !important;
-                padding: 4px 0 0 !important;
+                margin: 0 -14px !important;
+                padding: 0 !important;
                 box-shadow: none !important;
                 border-radius: 0 !important;
                 background: transparent !important;
                 animation: none !important;
+                /* cerrado: sin alto y transparente; abierto: se despliega con suavidad */
+                max-height: 0;
+                opacity: 0;
+                overflow: hidden;
+                visibility: hidden;
+                transform: translateY(-6px);
+                transition: max-height 0.26s ease-in, opacity 0.18s ease-in, transform 0.26s ease-in, margin 0.26s ease-in, visibility 0s linear 0.26s;
             }
 
             #datepicker-trigger .flatpickr-calendar.open {
-                display: block;
+                max-height: 344px;
+                opacity: 1;
+                visibility: visible;
+                transform: none;
+                margin: 12px -14px 4px !important;
+                transition: max-height 0.44s cubic-bezier(0.32, 0.72, 0, 1), opacity 0.34s ease-out 0.06s, transform 0.44s cubic-bezier(0.32, 0.72, 0, 1), margin 0.44s cubic-bezier(0.32, 0.72, 0, 1), visibility 0s;
+            }
+
+            #datepicker-trigger .flatpickr-calendar::before,
+            #datepicker-trigger .flatpickr-calendar::after {
+                display: none !important;
+            }
+
+            @media (prefers-reduced-motion: reduce) {
+                #datepicker-trigger .flatpickr-calendar,
+                #datepicker-trigger .flatpickr-calendar.open {
+                    transition: none;
+                }
             }
 
             /* Las flechas de mes se ubican respecto a la cabecera del calendario */
@@ -216,7 +240,7 @@
         <div class="relative z-10 w-full max-w-6xl px-6 text-center text-white flex flex-col items-center">
 
             <div
-                class="bg-white rounded-2xl md:rounded-full shadow-2xl flex flex-col md:flex-row items-center w-full max-w-5xl border border-gray-200 p-1 md:p-0 mb-16 relative z-50">
+                id="gv-buscador" class="bg-white rounded-2xl md:rounded-full shadow-2xl flex flex-col md:flex-row items-center w-full max-w-5xl border border-gray-200 p-1 md:p-0 mb-16 relative z-50">
 
                 <div class="w-full md:w-[35%] px-8 py-4 text-left md:hover:bg-gray-100 rounded-[28px] md:rounded-full transition-colors cursor-pointer relative"
                     @click="openLocation = !openLocation">
@@ -224,7 +248,10 @@
                         class="block text-[11px] font-bold uppercase tracking-widest text-navy/80 mb-0.5 pointer-events-none">Dónde</label>
                     <div class="text-navy font-extrabold text-[15px]" x-text="location || 'Selecciona destino'"></div>
 
-                    <div x-show="openLocation" @click.away="openLocation = false"
+                    <div x-show="openLocation" @click.away="openLocation = false" x-transition:enter="transition-all duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] overflow-hidden"
+                        x-transition:enter-start="max-h-0 opacity-0" x-transition:enter-end="max-h-[360px] opacity-100"
+                        x-transition:leave="transition-all duration-200 ease-in overflow-hidden"
+                        x-transition:leave-start="max-h-[360px] opacity-100" x-transition:leave-end="max-h-0 opacity-0"
                         class="mt-2 -mx-4 md:mx-0 md:mt-0 md:absolute md:top-[120%] md:left-0 md:w-64 bg-white rounded-2xl md:shadow-2xl py-1 md:py-2 z-50 md:border md:border-gray-100 overflow-hidden text-left"
                         style="display: none;">
                         <template x-for="lugar in lugaresDisponibles" :key="lugar">
@@ -261,7 +288,10 @@
 
                     <!-- Celular: se despliega aqui mismo, compacto, y baja el boton Buscar (no lo tapa).
                          Computador: sigue siendo la ventana flotante de siempre. -->
-                    <div x-show="openGuests" @click.away="openGuests = false" @click.stop x-transition.opacity
+                    <div x-show="openGuests" @click.away="openGuests = false" @click.stop x-transition:enter="transition-all duration-[380ms] ease-[cubic-bezier(0.32,0.72,0,1)] overflow-hidden"
+                        x-transition:enter-start="max-h-0 opacity-0" x-transition:enter-end="max-h-[270px] opacity-100"
+                        x-transition:leave="transition-all duration-[240ms] ease-in overflow-hidden"
+                        x-transition:leave-start="max-h-[270px] opacity-100" x-transition:leave-end="max-h-0 opacity-0"
                         class="gv-quien mt-2 md:mt-0 md:absolute md:top-[120%] md:right-0 md:w-[400px] md:bg-white md:rounded-[32px] md:shadow-2xl md:p-8 z-50 md:border md:border-gray-100 cursor-default text-left"
                         style="display: none;">
 
@@ -374,7 +404,10 @@
                     const enCelular = window.innerWidth < 768;
                     const cajaFechas = document.getElementById('datepicker-trigger');
                     this.fp = flatpickr("#airbnb-calendar", {
-                        ...(enCelular && cajaFechas ? { appendTo: cajaFechas } : {}),
+                        // Dentro del buscador el calendario no se cierra solo al empezar el toque: si lo hiciera,
+                        // todo subiria de golpe y el toque en "Quien" o "Donde" caeria en otro sitio.
+                        // Lo cerramos nosotros cuando el toque ya termino (ver mas abajo).
+                        ...(enCelular && cajaFechas ? { appendTo: cajaFechas, ignoredFocusElements: [document.getElementById('gv-buscador')] } : {}),
                         mode: "range",
                         minDate: "today",
                         dateFormat: "Y-m-d",
@@ -399,6 +432,12 @@
                         // Se anota si el calendario ya estaba abierto ANTES del toque. Al tocar el campo,
                         // el calendario se abre solo en ese mismo instante, asi que mirarlo despues
                         // hacia que el toque que lo abria tambien lo cerrara.
+                        const buscador = document.getElementById('gv-buscador');
+                        if (enCelular && buscador) {
+                            buscador.addEventListener('click', (e) => {
+                                if (!e.target.closest('#datepicker-trigger') && this.fp.isOpen) this.fp.close();
+                            }, true);
+                        }
                         let estabaAbierto = false;
                         triggerDiv.addEventListener('pointerdown', () => { estabaAbierto = this.fp.isOpen; }, true);
                         triggerDiv.addEventListener('click', (e) => {
