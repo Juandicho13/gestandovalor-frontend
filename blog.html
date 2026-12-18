@@ -24,6 +24,127 @@
             }
         }
     </script>
+    <!-- Celular: barra de abajo y logo GV arriba. Va en el head para que aplique antes de pintar la pagina. -->
+    <style>
+        .gv-barra { display: none; }
+
+        @media (min-width: 768px) {
+            .gv-logo-solo { display: none !important; }
+        }
+
+        @media (max-width: 767px) {
+            /* Espacio al final para que la barra no tape el pie */
+            body { padding-bottom: calc(64px + env(safe-area-inset-bottom, 0px)); }
+
+            .gv-barra {
+                position: fixed;
+                left: 50%;
+                bottom: calc(4px + env(safe-area-inset-bottom, 0px));
+                z-index: 9000;
+                display: grid;
+                grid-template-columns: 1fr 1fr 1.3fr 1fr;
+                align-items: end;
+                width: min(340px, calc(100% - 28px));
+                padding: 4px 5px;
+                transform: translateX(-50%);
+                border: 1px solid rgba(255, 255, 255, 0.22);
+                border-radius: 26px;
+                background-color: rgba(29, 47, 102, 0.68);
+                box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+                -webkit-backdrop-filter: blur(22px) saturate(1.4);
+                backdrop-filter: blur(22px) saturate(1.4);
+            }
+
+            /* Desde el primer instante: en celular, arriba solo va el logo GV.
+               (Antes estas reglas estaban al final de la pagina y la barra azul alcanzaba a verse al cargar.) */
+            #navbar > *:not(.gv-logo-solo) { display: none !important; }
+            .gv-logo-solo { display: block !important; }
+
+            /* Arriba ya no hay barra: solo el logo GV, que se queda al inicio de la pagina
+               (no acompana al bajar) y es la entrada del personal */
+            #navbar {
+                position: absolute !important;
+                top: 0 !important;
+                left: 0 !important;
+                transform: none !important;
+                width: 100% !important;
+                max-width: 100% !important;
+                height: auto !important;
+                padding: 18px 0 0 !important;
+                justify-content: center !important;
+                overflow: visible !important;
+                border: 0 !important;
+                border-radius: 0 !important;
+                background: transparent !important;
+                box-shadow: none !important;
+                -webkit-backdrop-filter: none !important;
+                backdrop-filter: none !important;
+            }
+
+            .gv-logo-solo img {
+                height: 66px;
+                width: auto;
+                filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.45));
+            }
+
+            .gv-logo-solo:active { transform: scale(0.95); }
+
+            .gv-barra__item {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                gap: 3px;
+                min-width: 0;
+                min-height: 44px;
+                padding: 5px 2px;
+                border-radius: 18px;
+                color: #ffffff;
+                text-shadow: 0 1px 3px rgba(29, 47, 102, 0.55);
+                font-size: 10.5px;
+                font-weight: 600;
+                line-height: 1;
+                white-space: nowrap;
+                text-decoration: none;
+                -webkit-tap-highlight-color: transparent;
+                transition: transform 0.3s cubic-bezier(0.32, 0.72, 0, 1);
+            }
+
+            .gv-barra__item svg {
+                width: 21px;
+                height: 21px;
+                fill: none;
+                stroke: currentColor;
+                stroke-width: 1.8;
+                stroke-linecap: round;
+                stroke-linejoin: round;
+            }
+
+            .gv-barra__item.actual {
+                color: #F0D272;
+                background-color: rgba(255, 255, 255, 0.14);
+            }
+
+            .gv-barra__item:active { transform: scale(0.94); }
+
+            .gv-barra__item--wa { color: #4ade80; }
+
+            .gv-barra__item--wa svg { fill: currentColor; stroke: none; }
+
+            /* Alojamientos: el boton destacado, mas alto y en dorado */
+            .gv-barra__item--principal,
+            .gv-barra__item--principal.actual {
+                margin: -14px 3px 0;
+                padding: 8px 2px 7px;
+                border-radius: 20px;
+                background: linear-gradient(160deg, #E8C860, #D4AF37);
+                box-shadow: 0 10px 22px rgba(212, 175, 55, 0.35);
+                color: #1D2F66;
+                font-weight: 800;
+                text-shadow: none;
+            }
+        }
+    </style>
 </head>
 
 <body class="font-sans text-gray-800 antialiased bg-navy" x-data="blogPublico()">
@@ -622,118 +743,6 @@
             });
         });
     </script>
-    <!-- Celular: barra de abajo, como en una app (solo se ve hasta 767 px). Reemplaza el menu de arriba. -->
-    <style>
-        .gv-barra { display: none; }
-
-        @media (max-width: 767px) {
-            /* Espacio al final para que la barra no tape el pie */
-            body { padding-bottom: calc(64px + env(safe-area-inset-bottom, 0px)); }
-
-            .gv-barra {
-                position: fixed;
-                left: 50%;
-                bottom: calc(4px + env(safe-area-inset-bottom, 0px));
-                z-index: 9000;
-                display: grid;
-                grid-template-columns: 1fr 1fr 1.3fr 1fr;
-                align-items: end;
-                width: min(340px, calc(100% - 28px));
-                padding: 4px 5px;
-                transform: translateX(-50%);
-                border: 1px solid rgba(255, 255, 255, 0.22);
-                border-radius: 26px;
-                background-color: rgba(29, 47, 102, 0.68);
-                box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
-                -webkit-backdrop-filter: blur(22px) saturate(1.4);
-                backdrop-filter: blur(22px) saturate(1.4);
-            }
-
-            /* Arriba ya no hay barra: solo el logo GV, que se queda al inicio de la pagina
-               (no acompana al bajar) y es la entrada del personal */
-            #navbar {
-                position: absolute !important;
-                top: 0 !important;
-                left: 0 !important;
-                transform: none !important;
-                width: 100% !important;
-                max-width: 100% !important;
-                height: auto !important;
-                padding: 18px 0 0 !important;
-                justify-content: center !important;
-                overflow: visible !important;
-                border: 0 !important;
-                border-radius: 0 !important;
-                background: transparent !important;
-                box-shadow: none !important;
-                -webkit-backdrop-filter: none !important;
-                backdrop-filter: none !important;
-            }
-
-            .gv-logo-solo img {
-                height: 66px;
-                width: auto;
-                filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.45));
-            }
-
-            .gv-logo-solo:active { transform: scale(0.95); }
-
-            .gv-barra__item {
-                display: flex;
-                flex-direction: column;
-                align-items: center;
-                justify-content: center;
-                gap: 3px;
-                min-width: 0;
-                min-height: 44px;
-                padding: 5px 2px;
-                border-radius: 18px;
-                color: #ffffff;
-                text-shadow: 0 1px 3px rgba(29, 47, 102, 0.55);
-                font-size: 10.5px;
-                font-weight: 600;
-                line-height: 1;
-                white-space: nowrap;
-                text-decoration: none;
-                -webkit-tap-highlight-color: transparent;
-                transition: transform 0.3s cubic-bezier(0.32, 0.72, 0, 1);
-            }
-
-            .gv-barra__item svg {
-                width: 21px;
-                height: 21px;
-                fill: none;
-                stroke: currentColor;
-                stroke-width: 1.8;
-                stroke-linecap: round;
-                stroke-linejoin: round;
-            }
-
-            .gv-barra__item.actual {
-                color: #F0D272;
-                background-color: rgba(255, 255, 255, 0.14);
-            }
-
-            .gv-barra__item:active { transform: scale(0.94); }
-
-            .gv-barra__item--wa { color: #4ade80; }
-
-            .gv-barra__item--wa svg { fill: currentColor; stroke: none; }
-
-            /* Alojamientos: el boton destacado, mas alto y en dorado */
-            .gv-barra__item--principal,
-            .gv-barra__item--principal.actual {
-                margin: -14px 3px 0;
-                padding: 8px 2px 7px;
-                border-radius: 20px;
-                background: linear-gradient(160deg, #E8C860, #D4AF37);
-                box-shadow: 0 10px 22px rgba(212, 175, 55, 0.35);
-                color: #1D2F66;
-                font-weight: 800;
-                text-shadow: none;
-            }
-        }
-    </style>
 
     <nav class="gv-barra" aria-label="Accesos rápidos">
         <a class="gv-barra__item" href="index.html">
