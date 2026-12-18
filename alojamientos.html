@@ -193,7 +193,7 @@
                 <div class="w-full md:w-[35%] px-8 py-4 text-left hover:bg-gray-100 rounded-full transition-colors cursor-pointer relative"
                     @click="openLocation = !openLocation">
                     <label
-                        class="block text-[11px] font-bold uppercase tracking-widest text-navy/60 mb-0.5 pointer-events-none">Dónde</label>
+                        class="block text-[11px] font-bold uppercase tracking-widest text-navy/80 mb-0.5 pointer-events-none">Dónde</label>
                     <div class="text-navy font-extrabold text-[15px]" x-text="location || 'Selecciona destino'"></div>
 
                     <div x-show="openLocation" @click.away="openLocation = false"
@@ -212,7 +212,7 @@
                 <div id="datepicker-trigger"
                     class="w-full md:w-[35%] px-8 py-4 text-left border-y md:border-y-0 md:border-x border-gray-100 hover:bg-gray-100 rounded-full transition-colors cursor-pointer text-navy relative">
                     <label
-                        class="block text-[11px] font-bold uppercase tracking-widest text-navy/60 mb-0.5 pointer-events-none">Check-in
+                        class="block text-[11px] font-bold uppercase tracking-widest text-navy/80 mb-0.5 pointer-events-none">Check-in
                         / Check-out</label>
                     <input id="airbnb-calendar" type="text" placeholder="Agrega fechas"
                         class="w-full text-navy font-extrabold text-[15px] outline-none bg-transparent cursor-pointer"
@@ -223,7 +223,7 @@
                     :class="openGuests ? 'bg-gray-50 md:bg-transparent' : ''"
                     @click="openGuests = !openGuests">
                     <label
-                        class="block text-[11px] font-bold uppercase tracking-widest text-navy/60 mb-0.5 pointer-events-none">Quién</label>
+                        class="block text-[11px] font-bold uppercase tracking-widest text-navy/80 mb-0.5 pointer-events-none">Quién</label>
                     <div class="text-navy font-extrabold text-[15px] truncate">
                         <template x-if="adults + children + infants + pets === 0"><span>¿Cuántos?</span></template>
                         <template x-if="adults + children + infants + pets > 0">
@@ -553,7 +553,7 @@
             </div>
 
             <div
-                class="border-t border-white/10 pt-8 flex flex-col md:flex-row justify-between items-center text-xs text-gray-500 gap-4">
+                class="border-t border-white/10 pt-8 flex flex-col md:flex-row justify-between items-center text-xs text-gray-300 gap-4">
                 <p>&copy; 2026 GestandoValor Apartasuites. Todos los derechos reservados.</p>
                 <div class="flex gap-6">
                     <button @click="openPrivacidad = true"
@@ -956,7 +956,7 @@
             }
 
             .gv-barra__item.actual {
-                color: #D4AF37;
+                color: #F0D272;
                 background-color: rgba(255, 255, 255, 0.14);
             }
 

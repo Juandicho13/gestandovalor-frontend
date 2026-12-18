@@ -99,20 +99,20 @@
     <!-- ===== CELULAR: entrada con los dos caminos (propietario / huesped) ===== -->
     <section class="md:hidden relative min-h-[100svh] flex flex-col justify-end overflow-hidden bg-navy px-6 pt-32 pb-28">
         <img src="Maximizamos tu rentabilidad..avif" alt="" class="absolute inset-0 w-full h-full object-cover">
-        <div class="absolute inset-0 bg-gradient-to-b from-navy/10 via-navy/40 to-navy"></div>
-        <div class="relative z-10 text-white">
-            <span class="text-gold font-bold tracking-[0.14em] uppercase text-xs block mb-3">Administramos tu apartamento</span>
-            <h1 class="text-[33px] leading-[1.12] font-extrabold tracking-tight mb-3">Maximizamos tu rentabilidad. <span class="text-blue-100/90">Tú solo recibes ingresos.</span></h1>
-            <p class="text-base text-blue-100 leading-relaxed mb-6">Operamos tu apartamento en Airbnb y Booking.com de principio a fin.</p>
+        <div class="absolute inset-0 bg-navy/20"></div>
+        <div class="relative z-10 text-white -mx-6 -mb-28 px-6 pt-24 pb-28 [text-shadow:0_1px_10px_rgba(16,26,60,0.65)]" style="background: linear-gradient(180deg, rgba(29,47,102,0) 0, rgba(29,47,102,0.86) 84px, rgba(29,47,102,0.95) 55%, #1D2F66 100%);">
+            <span class="text-[#F0D272] font-bold tracking-[0.14em] uppercase text-xs block mb-3">Administramos tu apartamento</span>
+            <h1 class="text-[33px] leading-[1.12] font-extrabold tracking-tight mb-3">Maximizamos tu rentabilidad. <span class="text-[#E6ECFA]">Tú solo recibes ingresos.</span></h1>
+            <p class="text-base text-white leading-relaxed mb-6">Operamos tu apartamento en Airbnb y Booking.com de principio a fin.</p>
             <div class="flex flex-col gap-2.5">
                 <button type="button" @click="servicioSeleccionado = 'Información General'; openContact = true; $nextTick(() => document.getElementById('contacto').scrollIntoView({behavior: 'smooth'}))"
-                    class="flex items-center gap-3 text-left bg-gold text-navy rounded-[22px] pl-5 pr-4 py-4 active:scale-[0.98] transition-transform">
-                    <span class="flex-1"><span class="block text-[17px] font-bold">Tengo un apartamento</span><span class="block text-[13.5px] font-medium opacity-80">Agenda una asesoría gratuita</span></span>
+                    class="[text-shadow:none] flex items-center gap-3 text-left bg-gold text-navy rounded-[22px] pl-5 pr-4 py-4 active:scale-[0.98] transition-transform">
+                    <span class="flex-1"><span class="block text-[17px] font-bold">Tengo un apartamento</span><span class="block text-[13.5px] font-semibold">Agenda una asesoría gratuita</span></span>
                     <span class="flex-none w-9 h-9 rounded-full bg-navy text-gold flex items-center justify-center"><svg class="w-[18px] h-[18px]" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
                 </button>
                 <a href="alojamientos.html"
-                    class="flex items-center gap-3 bg-white/15 border border-white/30 backdrop-blur-sm text-white rounded-[22px] pl-5 pr-4 py-4 active:scale-[0.98] transition-transform">
-                    <span class="flex-1"><span class="block text-[17px] font-bold">Busco dónde quedarme</span><span class="block text-[13.5px] font-medium text-blue-100">Reserva directo, con la mejor tarifa</span></span>
+                    class="flex items-center gap-3 bg-navy/55 border border-white/35 backdrop-blur-md text-white rounded-[22px] pl-5 pr-4 py-4 active:scale-[0.98] transition-transform">
+                    <span class="flex-1"><span class="block text-[17px] font-bold">Busco dónde quedarme</span><span class="block text-[13.5px] font-medium text-white/90">Reserva directo, con la mejor tarifa</span></span>
                     <span class="flex-none w-9 h-9 rounded-full bg-white/20 flex items-center justify-center"><svg class="w-[18px] h-[18px]" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
                 </a>
             </div>
@@ -122,12 +122,13 @@
     <section
         class="hidden md:flex relative min-h-[85vh] items-center justify-center pt-24 rounded-b-[80px] overflow-hidden bg-navy">
         <div class="absolute inset-0 z-0">
-            <img src="Maximizamos tu rentabilidad..avif" class="w-full h-full object-cover opacity-50">
+            <img src="Maximizamos tu rentabilidad..avif" class="w-full h-full object-cover opacity-45">
+            <div class="absolute inset-0" style="background: radial-gradient(ellipse 62% 58% at 50% 54%, rgba(29,47,102,0.80) 0%, rgba(29,47,102,0.55) 55%, rgba(29,47,102,0) 100%);"></div>
         </div>
 
         <div class="relative z-10 max-w-5xl mx-auto px-6 text-center text-white [text-shadow:0_2px_14px_rgba(20,32,72,0.7)]">
 
-            <span class="text-gold font-bold tracking-widest uppercase text-sm mb-4 block">
+            <span class="text-[#F0D272] font-bold tracking-widest uppercase text-sm mb-4 block">
                 Administramos tu apartamento
             </span>
 
@@ -161,7 +162,7 @@
 
     <!-- ===== CELULAR: por que elegirnos, en carrusel ===== -->
     <section class="md:hidden bg-lightGray pt-11 pb-11">
-        <div class="px-6 mb-5"><span class="text-gold font-bold tracking-[0.14em] uppercase text-xs block mb-2">Por qué elegirnos</span>
+        <div class="px-6 mb-5"><span class="text-[#876A0C] font-bold tracking-[0.14em] uppercase text-xs block mb-2">Por qué elegirnos</span>
             <h2 class="text-[27px] leading-[1.15] font-extrabold tracking-tight text-navy">Tu apartamento, trabajando para ti</h2></div>
         <div class="flex gap-3 overflow-x-auto snap-x snap-mandatory px-6 pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" style="scroll-padding-left: 24px;">
                 <article class="snap-start flex-none w-[236px] bg-white border border-gray-200 rounded-3xl overflow-hidden">
@@ -201,7 +202,7 @@
                     </div>
                     <div>
                         <h3 class="text-2xl font-bold text-white mb-3">Más ocupación</h3>
-                        <p class="text-gray-400 leading-relaxed text-sm">Estrategias de precios dinámicos y análisis
+                        <p class="text-gray-300 leading-relaxed text-sm">Estrategias de precios dinámicos y análisis
                             constante del mercado para que tu calendario siempre esté lleno.</p>
                     </div>
                 </div>
@@ -215,7 +216,7 @@
                     </div>
                     <div>
                         <h3 class="text-2xl font-bold text-white mb-3">Más ingresos</h3>
-                        <p class="text-gray-400 leading-relaxed text-sm">Optimización diaria de tarifas según demanda,
+                        <p class="text-gray-300 leading-relaxed text-sm">Optimización diaria de tarifas según demanda,
                             eventos y temporada. Vendemos al mejor precio posible.</p>
                     </div>
                 </div>
@@ -229,7 +230,7 @@
                     </div>
                     <div>
                         <h3 class="text-2xl font-bold text-white mb-3">Cero estrés</h3>
-                        <p class="text-gray-400 leading-relaxed text-sm">Nos encargamos de absolutamente todo:
+                        <p class="text-gray-300 leading-relaxed text-sm">Nos encargamos de absolutamente todo:
                             comunicación con huéspedes, limpieza profunda y mantenimiento.</p>
                     </div>
                 </div>
@@ -243,7 +244,7 @@
                     </div>
                     <div>
                         <h3 class="text-2xl font-bold text-white mb-3">Transparencia total</h3>
-                        <p class="text-gray-400 leading-relaxed text-sm">Acceso 24/7 a tu portal de propietario con
+                        <p class="text-gray-300 leading-relaxed text-sm">Acceso 24/7 a tu portal de propietario con
                             reportes financieros claros y detallados en tiempo real.</p>
                     </div>
                 </div>
@@ -262,7 +263,7 @@
 
     <!-- ===== CELULAR: como funciona, cinco pasos con foto ===== -->
     <section class="md:hidden bg-white px-6 py-12">
-        <span class="text-gold font-bold tracking-[0.14em] uppercase text-xs block mb-2">Paso a paso</span>
+        <span class="text-[#876A0C] font-bold tracking-[0.14em] uppercase text-xs block mb-2">Paso a paso</span>
         <h2 class="text-[27px] font-extrabold tracking-tight text-navy mb-6">Cómo funciona</h2>
         <ol class="flex flex-col gap-3">
             <li class="flex bg-lightGray border border-gray-200 rounded-[22px] overflow-hidden">
@@ -485,7 +486,7 @@
                 </div>
 
                 <div class="order-1 lg:order-2 relative z-20">
-                    <span class="text-gold font-bold tracking-widest uppercase text-sm mb-2 block">Quiénes Somos</span>
+                    <span class="text-[#876A0C] font-bold tracking-widest uppercase text-sm mb-2 block">Quiénes Somos</span>
                     <h2 class="text-3xl md:text-5xl font-extrabold text-navy leading-tight mb-6">
                         Somos gestión estratégica, <br>
                         <span class="text-transparent bg-clip-text bg-gradient-to-r from-gold to-yellow-600">no solo
@@ -552,7 +553,7 @@
 
     <!-- ===== CELULAR: servicios, con el plan integral destacado ===== -->
     <section class="md:hidden bg-lightGray px-6 py-12">
-        <span class="text-gold font-bold tracking-[0.14em] uppercase text-xs block mb-2">Soluciones a tu medida</span>
+        <span class="text-[#876A0C] font-bold tracking-[0.14em] uppercase text-xs block mb-2">Soluciones a tu medida</span>
         <h2 class="text-[27px] font-extrabold tracking-tight text-navy mb-5">Nuestros servicios</h2>
         <div class="bg-navy rounded-[28px] p-[22px]">
             <span class="inline-block text-[11px] font-extrabold tracking-wider text-navy bg-gold rounded-full px-3 py-1.5 mb-4">MÁS COMPLETO</span>
@@ -581,7 +582,7 @@
         <div class="max-w-7xl mx-auto px-6 lg:px-8">
 
             <div class="text-center mb-16">
-                <span class="text-gold font-bold tracking-widest uppercase text-sm mb-2 block">Soluciones a tu
+                <span class="text-[#876A0C] font-bold tracking-widest uppercase text-sm mb-2 block">Soluciones a tu
                     medida</span>
                 <h2 class="text-3xl md:text-5xl font-extrabold text-navy">Nuestros Servicios</h2>
                 <div class="w-16 h-1 bg-gold mx-auto mt-6 rounded-full"></div>
@@ -892,7 +893,7 @@
 
                         <div class="flex justify-between items-start mb-8">
                             <div>
-                                <p class="text-gray-400 text-xs font-bold uppercase tracking-wider mb-1">Ejemplo
+                                <p class="text-gray-300 text-xs font-bold uppercase tracking-wider mb-1">Ejemplo
                                     Estimado</p>
                                 <h3 class="text-2xl font-bold text-white">Apartamento Zona Estratégica</h3>
                             </div>
@@ -903,7 +904,7 @@
                             <div class="text-5xl md:text-6xl font-extrabold text-gold tracking-tight">
                                 $4.000.000
                             </div>
-                            <p class="text-gray-400 text-xs mt-2">*Cifras estimadas basadas en gestión profesional</p>
+                            <p class="text-gray-300 text-xs mt-2">*Cifras estimadas basadas en gestión profesional</p>
                         </div>
 
                         <div class="space-y-4">
@@ -920,7 +921,7 @@
                             </div>
 
                             <div>
-                                <div class="flex justify-between text-sm text-gray-400 mb-2">
+                                <div class="flex justify-between text-sm text-gray-300 mb-2">
                                     <span>Renta Tradicional</span>
                                     <span>$2.2M</span>
                                 </div>
@@ -959,22 +960,22 @@
 
                     <div
                         class="bg-white/5 border border-white/10 p-8 rounded-[30px] backdrop-blur-sm hover:bg-white/10 transition-all group">
-                        <h3 class="text-gray-400 uppercase text-xs font-bold tracking-wider mb-2">Administración
+                        <h3 class="text-gray-300 uppercase text-xs font-bold tracking-wider mb-2">Administración
                             Integral</h3>
                         <div class="text-5xl font-extrabold text-gold group-hover:scale-105 transition-transform">
                             20% <span class="text-3xl text-white/50">-</span> 25%
                         </div>
-                        <p class="text-xs text-gray-400 mt-2">sobre ingresos brutos generados</p>
+                        <p class="text-xs text-gray-300 mt-2">sobre ingresos brutos generados</p>
                     </div>
 
                     <div
                         class="bg-white/5 border border-white/10 p-8 rounded-[30px] backdrop-blur-sm hover:bg-white/10 transition-all group">
-                        <h3 class="text-gray-400 uppercase text-xs font-bold tracking-wider mb-2">Administración Parcial
+                        <h3 class="text-gray-300 uppercase text-xs font-bold tracking-wider mb-2">Administración Parcial
                         </h3>
                         <div class="text-5xl font-extrabold text-white group-hover:scale-105 transition-transform">
                             10% <span class="text-3xl text-white/50">-</span> 15%
                         </div>
-                        <p class="text-xs text-gray-400 mt-2">sobre ingresos brutos generados</p>
+                        <p class="text-xs text-gray-300 mt-2">sobre ingresos brutos generados</p>
                     </div>
 
                 </div>
@@ -1095,7 +1096,7 @@
                 <span class="text-gold font-bold tracking-widest uppercase text-sm mb-4 block">Reseñas reales en
                     Airbnb</span>
                 <h2 class="text-3xl md:text-4xl font-extrabold text-white mb-4">Lo que dicen nuestros huéspedes</h2>
-                <p class="text-gray-400 max-w-2xl mx-auto">Opiniones publicadas en Airbnb por huéspedes de los
+                <p class="text-gray-300 max-w-2xl mx-auto">Opiniones publicadas en Airbnb por huéspedes de los
                     apartamentos que administramos. Por respeto a su privacidad, no mostramos sus nombres ni sus
                     fotos.</p>
             </div>
@@ -1126,12 +1127,12 @@
                                     </svg>
                                     <span x-text="apto.calificacion"></span>
                                 </span>
-                                <span class="text-gray-400"
+                                <span class="text-gray-300"
                                     x-text="'· ' + apto.totalResenas + ' reseñas en Airbnb'"></span>
                             </p>
                             <h3 class="text-white text-xl md:text-2xl font-extrabold mt-2 leading-snug"
                                 x-text="apto.nombre"></h3>
-                            <p class="text-gray-400 text-sm mt-1" x-text="apto.lugar"></p>
+                            <p class="text-gray-300 text-sm mt-1" x-text="apto.lugar"></p>
                             <div class="flex flex-wrap items-center gap-x-5 gap-y-3 mt-6">
                                 <a :href="'suite.html?id=' + apto.id"
                                     class="inline-flex items-center gap-2 bg-gold hover:bg-yellow-500 text-navy font-bold text-sm py-3 px-5 rounded-full transition-colors">
@@ -1178,7 +1179,7 @@
                             </figure>
                         </template>
                     </div>
-                    <p class="sm:hidden text-center text-xs text-gray-400 -mt-2">Desliza para ver más reseñas →</p>
+                    <p class="sm:hidden text-center text-xs text-gray-300 -mt-2">Desliza para ver más reseñas →</p>
                 </div>
             </template>
         </div>
@@ -1439,7 +1440,7 @@
             </div>
 
             <div
-                class="border-t border-white/10 pt-8 flex flex-col md:flex-row justify-between items-center text-xs text-gray-500 gap-4">
+                class="border-t border-white/10 pt-8 flex flex-col md:flex-row justify-between items-center text-xs text-gray-300 gap-4">
                 <p>&copy; 2026 GestandoValor Apartasuites. Todos los derechos reservados.</p>
                 <div class="flex gap-6">
                     <button @click="openPrivacidad = true"
@@ -1998,7 +1999,7 @@
             }
 
             .gv-barra__item.actual {
-                color: #D4AF37;
+                color: #F0D272;
                 background-color: rgba(255, 255, 255, 0.14);
             }
 
