@@ -105,6 +105,34 @@
                 width: 100% !important;
             }
 
+            /* Calendario desplegado dentro del buscador (solo celular) */
+            #datepicker-trigger .flatpickr-calendar {
+                position: static !important;
+                display: none;
+                width: auto !important;
+                max-width: none !important;
+                margin: 12px -14px 4px !important;
+                padding: 4px 0 0 !important;
+                box-shadow: none !important;
+                border-radius: 0 !important;
+                background: transparent !important;
+                animation: none !important;
+            }
+
+            #datepicker-trigger .flatpickr-calendar.open {
+                display: block;
+            }
+
+            /* Las flechas de mes se ubican respecto a la cabecera del calendario */
+            #datepicker-trigger .flatpickr-months {
+                position: relative;
+            }
+
+            #datepicker-trigger .flatpickr-calendar::before,
+            #datepicker-trigger .flatpickr-calendar::after {
+                display: none !important;
+            }
+
             /* Forza a que cada día y título de día ocupe exactamente 1/7 del ancho total */
             .flatpickr-day,
             span.flatpickr-weekday {
@@ -190,7 +218,7 @@
             <div
                 class="bg-white rounded-2xl md:rounded-full shadow-2xl flex flex-col md:flex-row items-center w-full max-w-5xl border border-gray-200 p-1 md:p-0 mb-16 relative z-50">
 
-                <div class="w-full md:w-[35%] px-8 py-4 text-left hover:bg-gray-100 rounded-full transition-colors cursor-pointer relative"
+                <div class="w-full md:w-[35%] px-8 py-4 text-left md:hover:bg-gray-100 rounded-[28px] md:rounded-full transition-colors cursor-pointer relative"
                     @click="openLocation = !openLocation">
                     <label
                         class="block text-[11px] font-bold uppercase tracking-widest text-navy/80 mb-0.5 pointer-events-none">Dónde</label>
@@ -210,7 +238,7 @@
                 </div>
 
                 <div id="datepicker-trigger"
-                    class="w-full md:w-[35%] px-8 py-4 text-left border-y md:border-y-0 md:border-x border-gray-100 hover:bg-gray-100 rounded-full transition-colors cursor-pointer text-navy relative">
+                    class="w-full md:w-[35%] px-8 py-4 text-left border-y md:border-y-0 md:border-x border-gray-100 md:hover:bg-gray-100 rounded-[28px] md:rounded-full transition-colors cursor-pointer text-navy relative">
                     <label
                         class="block text-[11px] font-bold uppercase tracking-widest text-navy/80 mb-0.5 pointer-events-none">Check-in
                         / Check-out</label>
@@ -219,8 +247,7 @@
                         readonly>
                 </div>
 
-                <div class="w-full md:w-[30%] px-8 py-4 text-left relative hover:bg-gray-100 rounded-[28px] md:rounded-full transition-colors cursor-pointer"
-                    :class="openGuests ? 'bg-gray-50 md:bg-transparent' : ''"
+                <div class="w-full md:w-[30%] px-8 py-4 text-left relative md:hover:bg-gray-100 rounded-[28px] md:rounded-full transition-colors cursor-pointer"
                     @click="openGuests = !openGuests">
                     <label
                         class="block text-[11px] font-bold uppercase tracking-widest text-navy/80 mb-0.5 pointer-events-none">Quién</label>
@@ -342,7 +369,12 @@
                     this.activarNavbarDinamica();
 
                     // ✨ El calendario se crea de inmediato: ya no espera a que carguen los destinos
+                    // En celular el calendario va dentro del bloque de fechas: se despliega ahi mismo
+                    // y empuja lo de abajo, en vez de flotar encima de los botones.
+                    const enCelular = window.innerWidth < 768;
+                    const cajaFechas = document.getElementById('datepicker-trigger');
                     this.fp = flatpickr("#airbnb-calendar", {
+                        ...(enCelular && cajaFechas ? { appendTo: cajaFechas } : {}),
                         mode: "range",
                         minDate: "today",
                         dateFormat: "Y-m-d",
@@ -364,7 +396,10 @@
 
                     const triggerDiv = document.getElementById('datepicker-trigger');
                     if (triggerDiv) {
-                        triggerDiv.addEventListener('click', () => {
+                        triggerDiv.addEventListener('click', (e) => {
+                            // Un toque dentro del calendario no debe volver a abrirlo (al elegir la salida se cierra solo)
+                            if (e.target.closest('.flatpickr-calendar')) return;
+                            if (enCelular && this.fp.isOpen) { this.fp.close(); return; }
                             this.fp.open();
                         });
                     }
