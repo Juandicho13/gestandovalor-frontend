@@ -16,7 +16,7 @@
             theme: {
                 extend: {
                     colors: {
-                        navy: '#121E42',
+                        navy: '#1D2F66',
                         gold: '#D4AF37',
                         lightGray: '#F9FAFB',
                         danger: '#EF4444',
@@ -1263,7 +1263,7 @@
                 },
 
                 colorEmpleado(id) {
-                    const colores = ['#121E42', '#D4AF37', '#10B981', '#3B82F6', '#EF4444', '#8B5CF6', '#F59E0B', '#EC4899'];
+                    const colores = ['#1D2F66', '#D4AF37', '#10B981', '#3B82F6', '#EF4444', '#8B5CF6', '#F59E0B', '#EC4899'];
                     const i = this.empleadosAseo.findIndex(e => String(e.id) === String(id));
                     return i === -1 ? '#9CA3AF' : colores[i % colores.length];
                 },

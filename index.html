@@ -16,7 +16,7 @@
             theme: {
                 extend: {
                     colors: {
-                        navy: '#121E42',
+                        navy: '#1D2F66',
                         gold: '#D4AF37',
                         lightGray: '#F9FAFB'
                     }
@@ -96,13 +96,36 @@
         </div>
     </div>
 
+    <!-- ===== CELULAR: entrada con los dos caminos (propietario / huesped) ===== -->
+    <section class="md:hidden relative min-h-[100svh] flex flex-col justify-end overflow-hidden bg-navy px-6 pt-32 pb-28">
+        <img src="Maximizamos tu rentabilidad..avif" alt="" class="absolute inset-0 w-full h-full object-cover">
+        <div class="absolute inset-0 bg-gradient-to-b from-navy/10 via-navy/40 to-navy"></div>
+        <div class="relative z-10 text-white">
+            <span class="text-gold font-bold tracking-[0.14em] uppercase text-xs block mb-3">Administramos tu apartamento</span>
+            <h1 class="text-[33px] leading-[1.12] font-extrabold tracking-tight mb-3">Maximizamos tu rentabilidad. <span class="text-blue-100/90">Tú solo recibes ingresos.</span></h1>
+            <p class="text-base text-blue-100 leading-relaxed mb-6">Operamos tu apartamento en Airbnb y Booking.com de principio a fin.</p>
+            <div class="flex flex-col gap-2.5">
+                <button type="button" @click="servicioSeleccionado = 'Información General'; openContact = true; $nextTick(() => document.getElementById('contacto').scrollIntoView({behavior: 'smooth'}))"
+                    class="flex items-center gap-3 text-left bg-gold text-navy rounded-[22px] pl-5 pr-4 py-4 active:scale-[0.98] transition-transform">
+                    <span class="flex-1"><span class="block text-[17px] font-bold">Tengo un apartamento</span><span class="block text-[13.5px] font-medium opacity-80">Agenda una asesoría gratuita</span></span>
+                    <span class="flex-none w-9 h-9 rounded-full bg-navy text-gold flex items-center justify-center"><svg class="w-[18px] h-[18px]" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+                </button>
+                <a href="alojamientos.html"
+                    class="flex items-center gap-3 bg-white/15 border border-white/30 backdrop-blur-sm text-white rounded-[22px] pl-5 pr-4 py-4 active:scale-[0.98] transition-transform">
+                    <span class="flex-1"><span class="block text-[17px] font-bold">Busco dónde quedarme</span><span class="block text-[13.5px] font-medium text-blue-100">Reserva directo, con la mejor tarifa</span></span>
+                    <span class="flex-none w-9 h-9 rounded-full bg-white/20 flex items-center justify-center"><svg class="w-[18px] h-[18px]" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+                </a>
+            </div>
+        </div>
+    </section>
+
     <section
-        class="relative min-h-[85vh] flex items-center justify-center pt-24 rounded-b-[80px] overflow-hidden bg-navy">
+        class="hidden md:flex relative min-h-[85vh] items-center justify-center pt-24 rounded-b-[80px] overflow-hidden bg-navy">
         <div class="absolute inset-0 z-0">
             <img src="Maximizamos tu rentabilidad..avif" class="w-full h-full object-cover opacity-50">
         </div>
 
-        <div class="relative z-10 max-w-5xl mx-auto px-6 text-center text-white [text-shadow:0_2px_14px_rgba(10,16,38,0.75)]">
+        <div class="relative z-10 max-w-5xl mx-auto px-6 text-center text-white [text-shadow:0_2px_14px_rgba(20,32,72,0.7)]">
 
             <span class="text-gold font-bold tracking-widest uppercase text-sm mb-4 block">
                 Administramos tu apartamento
@@ -136,7 +159,31 @@
         </div>
     </section>
 
-    <section class="py-24 bg-navy text-white overflow-hidden">
+    <!-- ===== CELULAR: por que elegirnos, en carrusel ===== -->
+    <section class="md:hidden bg-lightGray pt-11 pb-11">
+        <div class="px-6 mb-5"><span class="text-gold font-bold tracking-[0.14em] uppercase text-xs block mb-2">Por qué elegirnos</span>
+            <h2 class="text-[27px] leading-[1.15] font-extrabold tracking-tight text-navy">Tu apartamento, trabajando para ti</h2></div>
+        <div class="flex gap-3 overflow-x-auto snap-x snap-mandatory px-6 pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" style="scroll-padding-left: 24px;">
+                <article class="snap-start flex-none w-[236px] bg-white border border-gray-200 rounded-3xl overflow-hidden">
+                    <img src="maxima-ocupacion.webp" alt="" loading="lazy" class="w-full h-[132px] object-cover">
+                    <div class="px-[18px] pt-4 pb-5"><h3 class="text-lg font-bold text-navy mb-1.5">Más ocupación</h3><p class="text-sm text-gray-500 leading-snug">Precios dinámicos y análisis del mercado para un calendario siempre lleno.</p></div>
+                </article>
+                <article class="snap-start flex-none w-[236px] bg-white border border-gray-200 rounded-3xl overflow-hidden">
+                    <img src="mas-ingresos.webp" alt="" loading="lazy" class="w-full h-[132px] object-cover">
+                    <div class="px-[18px] pt-4 pb-5"><h3 class="text-lg font-bold text-navy mb-1.5">Más ingresos</h3><p class="text-sm text-gray-500 leading-snug">Tarifas optimizadas a diario según demanda, eventos y temporada.</p></div>
+                </article>
+                <article class="snap-start flex-none w-[236px] bg-white border border-gray-200 rounded-3xl overflow-hidden">
+                    <img src="ceroestres.avif" alt="" loading="lazy" class="w-full h-[132px] object-cover">
+                    <div class="px-[18px] pt-4 pb-5"><h3 class="text-lg font-bold text-navy mb-1.5">Cero estrés</h3><p class="text-sm text-gray-500 leading-snug">Huéspedes, limpieza profunda y mantenimiento: nos encargamos de todo.</p></div>
+                </article>
+                <article class="snap-start flex-none w-[236px] bg-white border border-gray-200 rounded-3xl overflow-hidden">
+                    <img src="total-transparencia.webp" alt="" loading="lazy" class="w-full h-[132px] object-cover">
+                    <div class="px-[18px] pt-4 pb-5"><h3 class="text-lg font-bold text-navy mb-1.5">Transparencia total</h3><p class="text-sm text-gray-500 leading-snug">Portal de propietario 24/7 con reportes financieros en tiempo real.</p></div>
+                </article>
+        </div>
+    </section>
+
+    <section class="hidden md:block py-24 bg-navy text-white overflow-hidden">
         <div class="max-w-7xl mx-auto px-6 lg:px-8">
             <div class="text-center mb-16">
                 <h2 class="text-3xl md:text-5xl font-extrabold text-white tracking-tight">¿Por qué elegirnos?</h2>
@@ -213,7 +260,55 @@
         </div>
     </section>
 
-    <section class="py-24 relative overflow-hidden">
+    <!-- ===== CELULAR: como funciona, cinco pasos con foto ===== -->
+    <section class="md:hidden bg-white px-6 py-12">
+        <span class="text-gold font-bold tracking-[0.14em] uppercase text-xs block mb-2">Paso a paso</span>
+        <h2 class="text-[27px] font-extrabold tracking-tight text-navy mb-6">Cómo funciona</h2>
+        <ol class="flex flex-col gap-3">
+            <li class="flex bg-lightGray border border-gray-200 rounded-[22px] overflow-hidden">
+                <img src="paso-1.webp" alt="" loading="lazy" width="420" height="420" class="flex-none w-28 object-cover">
+                <div class="flex-1 p-4 flex flex-col justify-center gap-1.5 min-h-[116px]">
+                    <span class="self-start text-[10.5px] font-extrabold tracking-wider text-navy bg-yellow-50 border border-yellow-100 rounded-full px-2.5 py-1">PASO 1</span>
+                    <h3 class="text-base font-bold text-navy leading-tight">Evaluamos tu propiedad</h3>
+                    <p class="text-[13.5px] text-gray-500 leading-snug">Proyección de ingresos con datos reales, sin costo.</p>
+                </div>
+            </li>
+            <li class="flex bg-lightGray border border-gray-200 rounded-[22px] overflow-hidden">
+                <img src="paso-2.webp" alt="" loading="lazy" width="420" height="420" class="flex-none w-28 object-cover">
+                <div class="flex-1 p-4 flex flex-col justify-center gap-1.5 min-h-[116px]">
+                    <span class="self-start text-[10.5px] font-extrabold tracking-wider text-navy bg-yellow-50 border border-yellow-100 rounded-full px-2.5 py-1">PASO 2</span>
+                    <h3 class="text-base font-bold text-navy leading-tight">Diseñamos precios y posicionamiento</h3>
+                    <p class="text-[13.5px] text-gray-500 leading-snug">Tarifas dinámicas según demanda y temporada.</p>
+                </div>
+            </li>
+            <li class="flex bg-lightGray border border-gray-200 rounded-[22px] overflow-hidden">
+                <img src="paso-3.webp" alt="" loading="lazy" width="420" height="420" class="flex-none w-28 object-cover">
+                <div class="flex-1 p-4 flex flex-col justify-center gap-1.5 min-h-[116px]">
+                    <span class="self-start text-[10.5px] font-extrabold tracking-wider text-navy bg-yellow-50 border border-yellow-100 rounded-full px-2.5 py-1">PASO 3</span>
+                    <h3 class="text-base font-bold text-navy leading-tight">Publicamos y optimizamos tu anuncio</h3>
+                    <p class="text-[13.5px] text-gray-500 leading-snug">Fotografía profesional en Airbnb y Booking.com.</p>
+                </div>
+            </li>
+            <li class="flex bg-lightGray border border-gray-200 rounded-[22px] overflow-hidden">
+                <img src="paso-4.webp" alt="" loading="lazy" width="420" height="420" class="flex-none w-28 object-cover">
+                <div class="flex-1 p-4 flex flex-col justify-center gap-1.5 min-h-[116px]">
+                    <span class="self-start text-[10.5px] font-extrabold tracking-wider text-navy bg-yellow-50 border border-yellow-100 rounded-full px-2.5 py-1">PASO 4</span>
+                    <h3 class="text-base font-bold text-navy leading-tight">Operamos integralmente</h3>
+                    <p class="text-[13.5px] text-gray-500 leading-snug">Check-in, limpieza hotelera y atención 24/7.</p>
+                </div>
+            </li>
+            <li class="flex bg-lightGray border border-gray-200 rounded-[22px] overflow-hidden">
+                <img src="paso-5.webp" alt="" loading="lazy" width="420" height="420" class="flex-none w-28 object-cover">
+                <div class="flex-1 p-4 flex flex-col justify-center gap-1.5 min-h-[116px]">
+                    <span class="self-start text-[10.5px] font-extrabold tracking-wider text-navy bg-yellow-50 border border-yellow-100 rounded-full px-2.5 py-1">PASO 5</span>
+                    <h3 class="text-base font-bold text-navy leading-tight">Te transferimos tus ganancias</h3>
+                    <p class="text-[13.5px] text-gray-500 leading-snug">Reporte y transferencia cada mes.</p>
+                </div>
+            </li>
+        </ol>
+    </section>
+
+    <section class="hidden md:block py-24 relative overflow-hidden">
 
         <div class="absolute inset-0 z-0">
             <img src="como funciona.avif" alt="Fondo arquitectónico" class="w-full h-full object-cover" />
@@ -455,7 +550,34 @@
         </div>
     </section>
 
-    <section id="servicios" class="py-24 bg-lightGray relative border-b border-gray-100">
+    <!-- ===== CELULAR: servicios, con el plan integral destacado ===== -->
+    <section class="md:hidden bg-lightGray px-6 py-12">
+        <span class="text-gold font-bold tracking-[0.14em] uppercase text-xs block mb-2">Soluciones a tu medida</span>
+        <h2 class="text-[27px] font-extrabold tracking-tight text-navy mb-5">Nuestros servicios</h2>
+        <div class="bg-navy rounded-[28px] p-[22px]">
+            <span class="inline-block text-[11px] font-extrabold tracking-wider text-navy bg-gold rounded-full px-3 py-1.5 mb-4">MÁS COMPLETO</span>
+            <h3 class="text-[23px] font-extrabold tracking-tight text-white mb-1.5">Administración Integral</h3>
+            <p class="text-[14.5px] text-blue-100 leading-relaxed mb-4">Nos encargamos absolutamente de todo. Tú solo recibes ingresos.</p>
+            <ul class="flex flex-col gap-2.5 mb-4">
+                <li class="flex items-center gap-2.5 text-[15px] font-medium text-white"><svg class="w-[18px] h-[18px] text-gold flex-none" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.500L19 7.500"/></svg>Optimización y publicación</li>
+                <li class="flex items-center gap-2.5 text-[15px] font-medium text-white"><svg class="w-[18px] h-[18px] text-gold flex-none" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.500L19 7.500"/></svg>Revenue Management</li>
+                <li class="flex items-center gap-2.5 text-[15px] font-medium text-white"><svg class="w-[18px] h-[18px] text-gold flex-none" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.500L19 7.500"/></svg>Operación hotelera</li>
+                <li class="flex items-center gap-2.5 text-[15px] font-medium text-white"><svg class="w-[18px] h-[18px] text-gold flex-none" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.500L19 7.500"/></svg>Atención 24/7</li>
+                <li class="flex items-center gap-2.5 text-[15px] font-medium text-white"><svg class="w-[18px] h-[18px] text-gold flex-none" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.500L19 7.500"/></svg>Gestión financiera</li>
+            </ul>
+            <button type="button" @click="servicioSeleccionado = 'Administración Integral'; openContact = true; $nextTick(() => document.getElementById('contacto').scrollIntoView({behavior: 'smooth'}))" class="w-full bg-gold text-navy font-bold text-[15.5px] rounded-2xl py-[15px]">Elegir Plan Integral</button>
+        </div>
+        <div class="flex items-center gap-3.5 bg-white border border-gray-200 rounded-[22px] pl-5 pr-[18px] py-[18px] mt-5">
+            <div class="flex-1"><h3 class="text-[17px] font-bold text-navy leading-tight mb-1">Administración Parcial</h3><p class="text-[13.5px] text-gray-500 leading-snug">Ideal si deseas involucrarte parcialmente en la operación.</p></div>
+            <button type="button" @click="servicioSeleccionado = 'Administración Parcial'; openContact = true; $nextTick(() => document.getElementById('contacto').scrollIntoView({behavior: 'smooth'}))" class="flex-none text-[13px] font-bold text-navy border border-navy rounded-full px-3.5 py-2">Consultar</button>
+        </div>
+        <div class="flex items-center gap-3.5 bg-white border border-gray-200 rounded-[22px] pl-5 pr-[18px] py-[18px] mt-5">
+            <div class="flex-1"><h3 class="text-[17px] font-bold text-navy leading-tight mb-1">Consultoría Estratégica</h3><p class="text-[13.5px] text-gray-500 leading-snug">Para propietarios que ya administran y desean mejorar resultados.</p></div>
+            <button type="button" @click="servicioSeleccionado = 'Consultoría Estratégica'; openContact = true; $nextTick(() => document.getElementById('contacto').scrollIntoView({behavior: 'smooth'}))" class="flex-none text-[13px] font-bold text-navy border border-navy rounded-full px-3.5 py-2">Consultar</button>
+        </div>
+    </section>
+
+    <section id="servicios" class="hidden md:block py-24 bg-lightGray relative border-b border-gray-100">
         <div class="max-w-7xl mx-auto px-6 lg:px-8">
 
             <div class="text-center mb-16">
@@ -672,7 +794,17 @@
         </div>
     </section>
 
-    <section class="py-24 bg-navy relative overflow-hidden">
+    <!-- ===== CELULAR: cierre con un solo llamado ===== -->
+    <section class="md:hidden bg-navy px-6 pt-[52px] pb-14 text-center">
+        <span class="text-gold font-bold tracking-[0.14em] uppercase text-xs block mb-4">Rentabilidad</span>
+        <h2 class="text-[27px] leading-[1.16] font-extrabold tracking-tight text-white mb-4">Convierte tu propiedad en un activo de alto rendimiento</h2>
+        <p class="text-[15.5px] text-blue-100 leading-relaxed mb-5">Te entregamos una proyección de ingresos de tu apartamento, sin costo y sin compromiso.</p>
+        <button type="button" @click="servicioSeleccionado = 'Información General'; openContact = true; $nextTick(() => document.getElementById('contacto').scrollIntoView({behavior: 'smooth'}))" class="w-full bg-gold text-navy font-bold text-base rounded-full py-[17px] mb-3">Agenda una asesoría gratuita</button>
+        <a href="https://wa.me/573232645078?text=Hola%2C%20vengo%20de%20la%20p%C3%A1gina%20de%20GestandoValor%20y%20quiero%20m%C3%A1s%20informaci%C3%B3n." target="_blank" rel="noopener"
+            class="w-full flex items-center justify-center gap-2 border border-white/30 text-white font-semibold text-[15px] rounded-full py-[15px]"><svg class="w-[18px] h-[18px] text-green-400" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.888-.788-1.489-1.761-1.663-2.06-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 0 0-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.480-8.413Z"/></svg>Escríbenos por WhatsApp</a>
+    </section>
+
+    <section class="hidden md:block py-24 bg-navy relative overflow-hidden">
 
         <div class="absolute top-1/2 left-0 w-full h-full overflow-hidden pointer-events-none z-0">
             <div
@@ -1318,6 +1450,16 @@
                         Condiciones</button>
                 </div>
             </div>
+
+            <p class="firma mt-8 flex items-center justify-center md:justify-end gap-4 text-white/60" style="font: 400 13px/1 ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; letter-spacing: 0.05em;">
+                <span><span class="sr-only">Desarrollado por </span>juan-olarte-dev</span>
+                <span class="flex-none w-px h-[22px] bg-white/20" aria-hidden="true"></span>
+                <svg class="flex-none text-white" viewBox="0 0 30 20" width="30" height="20" fill="none" stroke="currentColor" stroke-linecap="round" aria-hidden="true">
+                    <path d="M11.3 2.3V13.6C11.3 16.5 9.3 18.2 6.9 18.2 5.1 18.2 3.6 17.4 2.7 16.1" stroke-width="2.3" />
+                    <circle cx="21" cy="10.8" r="7" stroke-width="2.3" />
+                    <circle cx="21" cy="10.8" r="2.1" stroke-width="0.9" stroke="#D4AF37" />
+                </svg>
+            </p>
         </div>
 
         <div x-show="openTerminos" style="display: none;"
@@ -1789,7 +1931,7 @@
                 transform: translateX(-50%);
                 border: 1px solid rgba(255, 255, 255, 0.22);
                 border-radius: 26px;
-                background-color: rgba(18, 30, 66, 0.68);
+                background-color: rgba(29, 47, 102, 0.68);
                 box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
                 -webkit-backdrop-filter: blur(22px) saturate(1.4);
                 backdrop-filter: blur(22px) saturate(1.4);
@@ -1835,7 +1977,7 @@
                 padding: 5px 2px;
                 border-radius: 18px;
                 color: #ffffff;
-                text-shadow: 0 1px 3px rgba(18, 30, 66, 0.55);
+                text-shadow: 0 1px 3px rgba(29, 47, 102, 0.55);
                 font-size: 10.5px;
                 font-weight: 600;
                 line-height: 1;
@@ -1874,7 +2016,7 @@
                 border-radius: 20px;
                 background: linear-gradient(160deg, #E8C860, #D4AF37);
                 box-shadow: 0 10px 22px rgba(212, 175, 55, 0.35);
-                color: #121E42;
+                color: #1D2F66;
                 font-weight: 800;
                 text-shadow: none;
             }
