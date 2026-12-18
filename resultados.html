@@ -110,6 +110,12 @@
             }
         }
     </style>
+    <style>
+        /* Tira de fotos de cada tarjeta: se desliza sin mostrar barra */
+        .gv-fotos { scrollbar-width: none; -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; }
+        .gv-fotos::-webkit-scrollbar { display: none; }
+        .gv-fotos img { scroll-snap-stop: always; }
+    </style>
 </head>
 
 <body class="font-sans text-gray-800 antialiased bg-white" x-data="resultadosApp()" x-init="initApp()">
@@ -317,13 +323,47 @@
                             <span class="text-xs font-bold uppercase tracking-widest">Sin foto</span>
                         </div>
 
-                        <!-- La foto, servida como archivo aparte y cacheable -->
-                        <img :src="prop.fotos && prop.fotos.length > 0 ? prop.fotos[0] : ''"
-                            :loading="index < 4 ? 'eager' : 'lazy'" :fetchpriority="index < 4 ? 'high' : 'auto'"
-                            decoding="async" @error="$el.style.display = 'none'"
-                            class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <!-- Fotos de la tarjeta: se deslizan con el dedo (o con las flechas en computador).
+                             Se sirven en tamaño pequeño; la primera carga de una vez y las demás al tocar la tarjeta. -->
+                        <div class="gv-fotos absolute inset-0 flex overflow-x-auto snap-x snap-mandatory"
+                            @scroll.passive="prop._foto = Math.round($el.scrollLeft / $el.clientWidth)"
+                            @touchstart.passive="prop._todas = true" @mouseenter="prop._todas = true">
+                            <template x-for="(foto, i) in (prop.fotos || [])" :key="i">
+                                <img :src="(i === 0 || prop._todas) ? fotoChica(foto, 640) : null"
+                                    :srcset="(i === 0 || prop._todas) ? (fotoSrcset(foto) || null) : null"
+                                    sizes="(min-width: 1024px) 25vw, (min-width: 768px) 33vw, (min-width: 640px) 50vw, 100vw"
+                                    :loading="index < 4 && i === 0 ? 'eager' : 'lazy'"
+                                    :fetchpriority="index < 4 && i === 0 ? 'high' : 'auto'"
+                                    :alt="i === 0 ? (prop.titulo || 'Alojamiento') : ''"
+                                    decoding="async" draggable="false" @error="fotoFallo($el, foto)"
+                                    class="snap-center shrink-0 w-full h-full object-cover">
+                            </template>
+                        </div>
 
-                        <div class="absolute inset-0 bg-black/10 group-hover:bg-transparent transition-colors"></div>
+                        <div class="absolute inset-0 bg-black/10 group-hover:bg-transparent transition-colors pointer-events-none"></div>
+
+                        <template x-if="prop.fotos && prop.fotos.length > 1">
+                            <div>
+                                <!-- Flechas: solo en computador, al pasar el mouse -->
+                                <button type="button" aria-label="Foto anterior" x-show="(prop._foto || 0) > 0"
+                                    @click.prevent.stop="moverFoto($el, -1)"
+                                    class="hidden md:flex absolute left-2 top-1/2 -translate-y-1/2 w-8 h-8 items-center justify-center rounded-full bg-white/90 text-navy shadow opacity-0 group-hover:opacity-100 transition-opacity hover:bg-white">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" /></svg>
+                                </button>
+                                <button type="button" aria-label="Foto siguiente" x-show="(prop._foto || 0) < prop.fotos.length - 1"
+                                    @click.prevent.stop="moverFoto($el, 1)"
+                                    class="hidden md:flex absolute right-2 top-1/2 -translate-y-1/2 w-8 h-8 items-center justify-center rounded-full bg-white/90 text-navy shadow opacity-0 group-hover:opacity-100 transition-opacity hover:bg-white">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" /></svg>
+                                </button>
+                                <!-- Puntos: cuál foto se está viendo -->
+                                <div class="absolute bottom-3 inset-x-0 flex justify-center gap-1.5 pointer-events-none" aria-hidden="true">
+                                    <template x-for="(f, i) in prop.fotos" :key="i">
+                                        <span class="h-1.5 rounded-full transition-all duration-200 shadow-[0_0_3px_rgba(0,0,0,0.45)]"
+                                            :class="i === (prop._foto || 0) ? 'w-4 bg-white' : 'w-1.5 bg-white/60'"></span>
+                                    </template>
+                                </div>
+                            </div>
+                        </template>
 
 
                         <div class="absolute top-3 left-3 bg-white/90 backdrop-blur-sm px-3 py-1 rounded-full text-xs font-extrabold text-navy shadow-sm"
@@ -474,6 +514,28 @@
                     }
                 },
 
+                // Versión liviana de una foto (WebP, ancho de tarjeta). Si no es de nuestro almacén, se usa tal cual.
+                fotoChica(url, ancho) {
+                    if (!url || !/^https:\/\/ntmoegfmcmzvzzzhjwnd\.supabase\.co\/storage\/v1\/object\/public\/fotos-propiedades\//.test(url)) return url || '';
+                    return `/_vercel/image?url=${encodeURIComponent(url)}&w=${ancho}&q=70`;
+                },
+                fotoSrcset(url) {
+                    const chica = this.fotoChica(url, 640);
+                    return chica === url ? '' : `${chica} 640w, ${this.fotoChica(url, 828)} 828w`;
+                },
+                // Si la versión liviana falla, se intenta con la original; si esa también falla, se oculta
+                fotoFallo(img, original) {
+                    if (!img.getAttribute('src')) return;
+                    if (img.dataset.original === '1' || !original) { img.style.visibility = 'hidden'; return; }
+                    img.dataset.original = '1';
+                    img.removeAttribute('srcset');
+                    img.src = original;
+                },
+                moverFoto(boton, paso) {
+                    const tira = boton.closest('a').querySelector('.gv-fotos');
+                    tira.scrollBy({ left: paso * tira.clientWidth, behavior: 'smooth' });
+                },
+
                 async cargarDesdeBD() {
                     try {
                         // Propiedades y disponibilidad se piden al mismo tiempo
@@ -483,7 +545,7 @@
                         ]);
                         if (!response.ok) throw new Error('HTTP ' + response.status);
                         const data = await response.json();
-                        this.todasPropiedades = data.map(p => ({ ...p, tarifas_especiales: p.tarifas_especiales || [] }));
+                        this.todasPropiedades = data.map(p => ({ ...p, tarifas_especiales: p.tarifas_especiales || [], _foto: 0, _todas: false }));
                         this.aplicarFiltros();
                     } catch (error) {
                         console.error('Error cargando propiedades:', error);

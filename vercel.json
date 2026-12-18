@@ -9,5 +9,25 @@
             "source": "/blog-sitemap.xml",
             "destination": "https://gestandovalor-backend.onrender.com/blog/sitemap.xml"
         }
-    ]
+    ],
+    "images": {
+        "sizes": [
+            640,
+            828
+        ],
+        "remotePatterns": [
+            {
+                "protocol": "https",
+                "hostname": "ntmoegfmcmzvzzzhjwnd.supabase.co",
+                "pathname": "^/storage/v1/object/public/fotos-propiedades/.*$"
+            }
+        ],
+        "minimumCacheTTL": 2678400,
+        "qualities": [
+            70
+        ],
+        "formats": [
+            "image/webp"
+        ]
+    }
 }
