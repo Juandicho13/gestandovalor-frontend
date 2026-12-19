@@ -6,14 +6,15 @@
             "destination": "/articulo.html"
         },
         {
-            "source": "/blog-sitemap.xml",
-            "destination": "https://gestandovalor-backend.onrender.com/blog/sitemap.xml"
+            "source": "/sitemap.xml",
+            "destination": "/api/sitemap"
         }
     ],
     "images": {
         "sizes": [
             640,
-            828
+            828,
+            1200
         ],
         "remotePatterns": [
             {

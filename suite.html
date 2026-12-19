@@ -1476,6 +1476,7 @@
                             this.propiedad.precio_noche = Number(this.propiedad.precio_noche) || 0;
                             this.propiedad.tarifas_especiales = (tRes && tRes.ok) ? await tRes.json() : [];
                             if (resRes && resRes.ok) this.reservasFechas = await resRes.json();
+                            this.ponerDatosSEO();
 
                             setTimeout(() => this.iniciarMapa(), 300);
                         } else {
@@ -1558,9 +1559,49 @@
                     }
                 },
 
+                // Título, descripción y dirección oficial de este alojamiento, para Google.
+                // La dirección oficial no lleva fechas ni huéspedes: así todas las variantes cuentan como una sola página.
+                tituloPagina() {
+                    const p = this.propiedad || {};
+                    const limpio = (v) => String(v || '').replace(/\s+/g, ' ').trim();
+                    return limpio(p.titulo) || `${limpio(p.tipo_propiedad) || 'Alojamiento'} en ${limpio(p.ciudad) || 'Colombia'}`;
+                },
+                ponerDatosSEO() {
+                    const p = this.propiedad;
+                    if (!p || !p.id) return;
+                    const limpio = (v) => String(v || '').replace(/\s+/g, ' ').trim();
+                    const titulo = this.tituloPagina();
+                    const lugar = [limpio(p.ciudad), limpio(p.departamento)].filter(Boolean).join(', ');
+                    const partes = [lugar ? `${limpio(p.tipo_propiedad) || 'Alojamiento'} en ${lugar}` : (limpio(p.tipo_propiedad) || 'Alojamiento')];
+                    [[p.capacidad_huespedes, 'huésped', 'huéspedes'], [p.habitaciones, 'habitación', 'habitaciones'], [p.camas, 'cama', 'camas'], [p.banos, 'baño', 'baños']]
+                        .forEach(([valor, uno, varios]) => {
+                            const n = Number(valor);
+                            if (Number.isFinite(n) && n > 0) partes.push(`${String(n).replace('.', ',')} ${n === 1 ? uno : varios}`);
+                        });
+                    const descripcion = `${partes.join(' · ')}. Reserva directo en GestandoValor.`;
+                    const direccion = `https://gestandovalor.com/suite?id=${encodeURIComponent(p.id)}`;
+
+                    if (!this.modoReserva) document.title = `${titulo} | GestandoValor`;
+                    const poner = (selector, crear, atributo, valor) => {
+                        let etiqueta = document.head.querySelector(selector);
+                        if (!etiqueta) { etiqueta = crear(); document.head.appendChild(etiqueta); }
+                        etiqueta.setAttribute(atributo, valor);
+                    };
+                    const meta = (tipo, nombre, contenido) => poner(`meta[${tipo}="${nombre}"]`, () => {
+                        const e = document.createElement('meta'); e.setAttribute(tipo, nombre); return e;
+                    }, 'content', contenido);
+                    meta('name', 'description', descripcion);
+                    meta('property', 'og:title', titulo);
+                    meta('property', 'og:description', descripcion);
+                    meta('property', 'og:url', direccion);
+                    poner('link[rel="canonical"]', () => { const e = document.createElement('link'); e.setAttribute('rel', 'canonical'); return e; }, 'href', direccion);
+                    // La vista de una reserva ya hecha es privada: Google no debe listarla
+                    if (this.modoReserva) meta('name', 'robots', 'noindex');
+                },
+
                 salirModoReserva() {
                     this.modoReserva = false;
-                    document.title = 'Reserva tu Suite - GestandoValor';
+                    document.title = `${this.tituloPagina()} | GestandoValor`;
                     window.history.replaceState({}, '', `suite.html?id=${this.propiedad.id}`);
                 },
 

@@ -2,6 +2,8 @@
 <html lang="es">
 
 <head>
+    <!-- Los artículos se abren en /blog/titulo: las rutas de archivos se resuelven desde la raíz -->
+    <base href="/">
     <link rel="icon" type="image/png" href="Logo.png?v=1">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -206,7 +208,7 @@
                     </svg>
                 </a>
 
-                <a href="#"
+                <a href="#" onclick="return false"
                     class="w-12 h-12 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-gray-400 hover:text-navy hover:bg-gold hover:border-gold transition-all duration-300 group">
                     <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
                         <path
@@ -552,7 +554,9 @@
                     // Acepta /blog/como-amoblar-un-apartamento y también articulo.html?id=1
                     const urlParams = new URLSearchParams(window.location.search);
                     const desdeRuta = decodeURIComponent((window.location.pathname.split('/blog/')[1] || '').replace(/\/$/, ''));
-                    const clave = desdeRuta || urlParams.get('id');
+                    // En /blog/2-como-preparar-tu-apartamento lo que identifica el artículo es el número del inicio
+                    const numeroEnRuta = (desdeRuta.match(/^(\d+)(?:-|$)/) || [])[1];
+                    const clave = numeroEnRuta || desdeRuta || urlParams.get('id');
 
                     if (!clave) {
                         this.cargando = false;
@@ -599,8 +603,24 @@
                     }
                 },
 
+                // Texto del título apto para un enlace: "Cómo preparar..." pasa a "como-preparar"
+                enlaceLimpio(titulo) {
+                    const texto = String(titulo || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
+                        .replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+                    // Máximo 60 letras, sin dejar una palabra cortada al final
+                    // y sin terminar en una palabra de enlace (y, de, para...)
+                    const corto = texto.length > 60 ? texto.slice(0, 60).replace(/-[^-]*$/, '') : texto;
+                    return corto.replace(/(-(y|o|a|e|de|del|la|el|los|las|en|un|una|que|para|por|con|su|tu))+$/, '');
+                },
+                // Ruta propia de cada artículo: /blog/2-como-preparar-tu-apartamento
+                rutaArticulo(art) {
+                    if (!art || !art.id) return '/blog';
+                    if (art.slug) return `/blog/${art.slug}`;
+                    const texto = this.enlaceLimpio(art.titulo);
+                    return `/blog/${art.id}${texto ? '-' + texto : ''}`;
+                },
                 enlaceArticulo(art) {
-                    return art && art.slug ? `/blog/${art.slug}` : `articulo.html?id=${art?.id || ''}`;
+                    return this.rutaArticulo(art);
                 },
 
                 // ✨ Datos para Google y para cuando compartes el enlace por WhatsApp
@@ -608,9 +628,9 @@
                     if (!articulo) return;
 
                     const sitio = 'https://gestandovalor.com';
-                    const enlace = articulo.slug ? `${sitio}/blog/${articulo.slug}` : `${sitio}/articulo?id=${articulo.id}`;
+                    const enlace = sitio + this.rutaArticulo(articulo);
                     const textoPlano = String(articulo.contenido || '').replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
-                    const resumen = textoPlano.slice(0, 155) || `${articulo.titulo} — Blog de GestandoValor Apartasuites.`;
+                    const resumen = textoPlano.slice(0, 155) || `${articulo.titulo}. Blog de GestandoValor Apartasuites.`;
 
                     document.title = `${articulo.titulo} | GestandoValor Apartasuites`;
                     this.ponerEtiqueta('name', 'description', resumen);
