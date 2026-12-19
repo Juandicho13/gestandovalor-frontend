@@ -160,8 +160,8 @@
             <img src="GV-solo.png" alt="GestandoValor" width="201" height="225">
         </a>
         <a href="index.html" class="hidden md:flex items-center justify-start md:flex-1 md:basis-0 min-w-max transition-all duration-700 z-[60]">
-            <img id="nav-logo-combined" src="GV.png" alt="Logo"
-                class="h-16 w-auto object-contain transition-all duration-700">
+            <img id="nav-logo-combined" src="GV-solo.png" alt="Logo"
+                class="h-20 w-auto object-contain transition-all duration-700">
         </a>
 
         <div
@@ -1900,12 +1900,12 @@
 
             window.addEventListener('scroll', () => {
                 if (window.scrollY > 50) {
-                    logo.classList.replace('h-16', 'h-10');
+                    logo.classList.replace('h-20', 'h-11');
                     navbar.classList.remove('top-0', 'w-full', 'max-w-full', 'h-24', 'rounded-none', 'px-6', 'md:px-10', 'border-b', 'bg-navy');
                     // Efecto cristal bg-navy/50
                     navbar.classList.add('top-5', 'w-[95%]', largoPildora, 'h-14', 'rounded-full', 'px-6', 'shadow-2xl', 'border', 'bg-navy/50');
                 } else {
-                    logo.classList.replace('h-10', 'h-16');
+                    logo.classList.replace('h-11', 'h-20');
                     navbar.classList.remove('top-5', 'w-[95%]', largoPildora, 'h-14', 'rounded-full', 'px-6', 'shadow-2xl', 'border', 'bg-navy/50');
                     // Color Sólido arriba
                     navbar.classList.add('top-0', 'w-full', 'max-w-full', 'h-24', 'rounded-none', 'px-6', 'md:px-10', 'border-b', 'bg-navy');
